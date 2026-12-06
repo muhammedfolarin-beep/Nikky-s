@@ -42,7 +42,7 @@ export async function middleware(request: NextRequest) {
 
   // 2. Admin Route Protection
   if (pathname.startsWith("/admin") && pathname !== "/admin-login") {
-    const secret = process.env.NEXTAUTH_SECRET || "fallback-secret-for-development";
+    const secret = process.env.NEXTAUTH_SECRET;
     const token = await getToken({ req: request, secret });
 
     if (!token) {

@@ -146,5 +146,5 @@ export const authOptions: NextAuthOptions = {
       }
     }
   },
-  secret: process.env.NEXTAUTH_SECRET || "f63c0a4e7e8b91c2d5a3f4e1b8c7d6a5e2f1b0c9d8a7b6c5d4e3f2a1b0c9d8e7",
+  secret: process.env.NEXTAUTH_SECRET,
 };

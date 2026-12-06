@@ -5,7 +5,7 @@ async function testPaystackWebhookSecurity() {
   console.log("   TESTING PAYSTACK WEBHOOK HMAC VERIFICATION    ");
   console.log("=================================================\n");
 
-  const mockSecret = "sk_test_mock_secret_key_sn24_luxury_123456789";
+  const mockSecret = process.env.PAYSTACK_SECRET_KEY || `ci_webhook_hmac_${crypto.randomBytes(16).toString("hex")}`;
   process.env.PAYSTACK_SECRET_KEY = mockSecret;
 
   const mockPayload = JSON.stringify({
@@ -58,7 +58,7 @@ async function testPaystackWebhookSecurity() {
   }
 
   // 4. Test invalid secret detection
-  const isFakeSecretRejected = !verify(mockPayload, validSignature, "sk_test_fake_attacker_key");
+  const isFakeSecretRejected = !verify(mockPayload, validSignature, `invalid_hmac_${crypto.randomBytes(8).toString("hex")}`);
   if (isFakeSecretRejected) {
     console.log("\x1b[32m✔ Untrusted secret successfully rejected.\x1b[0m\n");
   } else {
